@@ -17,3 +17,16 @@ Provision -> harden -> register -> heartbeat -> schedule -> drain -> patch/resta
 
 ## Current status
 The bootstrap CI workflow validates this repository only. No VPS, gateway, CDN, storage, messaging service or persistent worker is claimed as deployed.
+
+
+## Ubuntu Time / Worker Registry integration
+
+A persistent Ubuntu VPS must not be hosted by a GitHub Actions Runner. Its lifecycle is separate:
+
+- Stable host ID is bound to the enrolled Cloud-Compute Worker Registry worker ID.
+- UBUNTU-TIME host agent sends a heartbeat every 30 seconds; Registry presence TTL is 120 seconds.
+- Expired host presence prevents new compute assignments only. It does not stop, reboot or replace the Ubuntu host or its user workloads.
+- Cloudflare Tunnel connector and desktop services are host-owned systemd services.
+- Runner A→B→C rotation must not change host ID/generation, volumes, browser profile, user services or stable hostname.
+
+Production Worker Registry support is deployed (migration 0005, Worker v12; E2E #53126100175 passed). Cloudflare Access app and Tunnel route are staged for `desktop.symbiotyc.net`, but no host is enrolled, no DNS record exists and the Tunnel has no connector. Do not claim VPS availability until a real host has been provisioned, enrolled and verified.
