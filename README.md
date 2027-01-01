@@ -44,3 +44,17 @@ The Ubuntu 24.04 workflow validates the repository baseline and emits a short-li
 - Public API contracts and catalogs: SYMBIOTYC/CLOUD
 - Component implementation: this repository
 - Cross-project inventory and relationships: SYMBIOTYC/Ecosystem-Registry
+
+
+## Persistent Ubuntu host lifecycle
+
+Persistent VPS hosts are managed independently from GitHub Actions CI. The canonical Ubuntu host agent and continuity contract live in [SYMBIOTYC/UBUNTU-TIME](https://github.com/SYMBIOTYC/UBUNTU-TIME).
+
+- Cloud-Compute Worker Registry provides host identity, worker credential, heartbeat sequence and 120-second host-presence lease.
+- UBUNTU-TIME runs on the persistent Ubuntu host as a dedicated systemd service.
+- Cloudflare Access + the staged `ubuntu-time-desktop` Tunnel provide the intended authenticated desktop ingress.
+- UBUNTU-RUNNER jobs remain disposable automation executors and must not control the lifetime of the VPS, desktop, browser, application processes, volumes or Tunnel.
+
+The Registry heartbeat API and credential rotation are deployed. The Access app and Tunnel route are staged. **No production VPS/Ubuntu host is currently provisioned or enrolled**, and the Tunnel has no connector or DNS record. This repository remains a provisioning/bootstrap contract, not proof that a VPS is online.
+
+See [UBUNTU-TIME installation and recovery](https://github.com/SYMBIOTYC/UBUNTU-TIME/blob/main/docs/host-agent-installation.md).
